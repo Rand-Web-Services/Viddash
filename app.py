@@ -134,6 +134,7 @@ PUBLIC_PAGES = {
     "video-resizer": "video-resizer.html",
     "video-export": "video-export.html",
     "video-compress": "video-compress.html",
+    "gif-compress": "gif-compress.html",
     "video-watermark": "video-watermark.html",
     "utm-builder": "utm-builder.html",
     "video-clipper": "video-clipper.html",
@@ -156,6 +157,7 @@ SEO_TOOL_PAGES = {
     "video-resizer": {"category": "MultimediaApplication", "free": False},
     "video-export": {"category": "MultimediaApplication", "free": False},
     "video-compress": {"category": "MultimediaApplication", "free": False},
+    "gif-compress": {"category": "MultimediaApplication", "free": True},
     "video-watermark": {"category": "MultimediaApplication", "free": False},
     "video-clipper": {"category": "MultimediaApplication", "free": False},
     "video-thumbnails": {"category": "MultimediaApplication", "free": False},
@@ -2680,6 +2682,36 @@ def page_video_export():
 @app.get("/video-compress")
 def page_video_compress():
     return render_public_page("video-compress.html", "video-compress")
+
+
+@app.get("/gif-compress")
+def page_gif_compress():
+    return render_public_page("gif-compress.html", "gif-compress")
+
+
+@app.post("/api/gif/compress")
+@require_login
+def gif_compress():
+    if Image is None:
+        return jsonify({"error": "GIF processing is unavailable (missing Pillow)."}), 503
+    from gif_compression import compress_gif
+
+    file = request.files.get("file")
+    if not file or not file.filename:
+        return jsonify({"error": "Upload a GIF file."}), 400
+    data = file.read(MAX_IMAGE_BYTES + 1)
+    if len(data) > MAX_IMAGE_BYTES:
+        return jsonify({"error": "GIF files must be 25 MB or smaller."}), 413
+    try:
+        result = compress_gif(data, int(request.form.get("scale", "75")),
+                              int(request.form.get("colors", "128")))
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    response = send_file(io.BytesIO(result), mimetype="image/gif", as_attachment=True,
+                         download_name=f"{_slugify(os.path.splitext(file.filename)[0]) or 'animation'}-compressed.gif",
+                         max_age=0)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.get("/video-watermark")
