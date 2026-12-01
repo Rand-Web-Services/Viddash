@@ -512,6 +512,14 @@ if Limiter and get_remote_address:
         storage_uri=os.environ.get("RATELIMIT_STORAGE_URI", "memory://"),
     )
 
+    @limiter.request_filter
+    def public_read_is_unlimited():
+        # Public page reads must not share the reverse proxy's API quota.
+        return request.method in {"GET", "HEAD"} and (
+            strip_locale_from_path(request.path) in PUBLIC_PAGES
+            or request.endpoint in {"static", "robots_txt", "sitemap_xml", "llms_txt", "llm_txt", "indexnow_key"}
+        )
+
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 DATABASE_PATH = os.environ.get("VIDDASH_DATABASE", os.path.join(os.path.dirname(__file__), "viddash.db"))
@@ -655,7 +663,7 @@ def client_ip():
 def should_record_telemetry():
     if request.path.startswith("/static/"):
         return False
-    if request.path in {"/robots.txt", "/sitemap.xml", "/llms.txt", "/llm.txt"}:
+    if request.path in {"/robots.txt", "/sitemap.xml", "/llms.txt", "/llm.txt"} or request.endpoint == "indexnow_key":
         return False
     return True
 
@@ -2635,6 +2643,14 @@ Disallow: /billing/
 Sitemap: {base}/sitemap.xml
 """
     return Response(body, mimetype="text/plain")
+
+
+@app.get("/<key>.txt")
+def indexnow_key(key):
+    configured = os.environ.get("INDEXNOW_KEY", "")
+    if not re.fullmatch(r"[A-Za-z0-9-]{8,128}", configured) or not secrets.compare_digest(key, configured):
+        abort(404)
+    return Response(configured, mimetype="text/plain")
 
 
 @app.get("/llms.txt")

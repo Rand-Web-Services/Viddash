@@ -21,6 +21,7 @@ services:
     container_name: viddash-app
     environment:
       VIDDASH_ENV: production
+      INDEXNOW_KEY: ${INDEXNOW_KEY:-}
       VIDDASH_PUBLIC_URL: ${VIDDASH_PUBLIC_URL:-https://viddash.app}
       VIDDASH_SECRET_KEY: ${VIDDASH_SECRET_KEY:?set VIDDASH_SECRET_KEY}
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}

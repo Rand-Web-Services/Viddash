@@ -92,7 +92,22 @@ Expected:
 - `/auth/google` redirects to Google after OAuth env vars are set
 - The app logs do not show production configuration errors
 
-## 7. Backups
+## 7. Routine updates and IndexNow
+
+Set `INDEXNOW_KEY` in `.env.production` to a random 32-character hexadecimal
+value. Keep it out of Git. The app serves its root verification file and the
+deployment hook verifies it before submitting changed published URLs.
+
+For subsequent releases run `bash deploy/update.sh` from the production checkout.
+It fast-forwards the clean checkout, rebuilds the app, waits for health, and sends
+IndexNow notifications for affected pages. An IndexNow failure is reported after
+the deployment; it does not imply the app was rolled back. Use the manual command
+in `content/SEARCH_DISCOVERY.md` after fixing a failed submission.
+
+IndexNow receipt is not a guarantee of indexing. Do not submit on page visits or
+schedule unchanged sitemap URLs for repeated daily submissions.
+
+## 8. Backups
 
 Before real customers, add Postgres backups. The minimum manual backup is:
 
