@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ current_locale }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ article.title }}</title>
+  <meta name="description" content="{{ article.description }}" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/static/styles.css" rel="stylesheet" />
+</head>
+<body>
+  {% include "partials/site-header.html" %}
+  <main class="container py-5" style="max-width:850px;line-height:1.8">
+    <article>
+      <nav aria-label="Breadcrumb"><a href="{{ localized_path('/resources') }}">Resources</a> / Guide</nav>
+      <h1 class="mt-4">{{ article.title }}</h1>
+      <p class="text-muted">By {{ article.author }}{% if article.status == 'published' %} · Published <time datetime="{{ article.published }}">{{ article.published }}</time> · Updated <time datetime="{{ article.updated }}">{{ article.updated }}</time>{% else %} · Draft for review{% endif %}</p>
+      <p class="lead">{{ article.answer }}</p>
+      {% for section in article.sections %}
+      <section class="mt-4"><h2>{{ section.heading }}</h2>
+        {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if section.steps %}<ol>{% for step in section.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+      </section>
+      {% endfor %}
+      <p class="mt-4"><a class="btn btn-primary" href="{{ article.tool_path }}?utm_source=viddash&utm_medium=guide&utm_campaign=product-guides&utm_content={{ article.slug }}">{{ article.cta }}</a></p>
+      <section class="mt-4"><h2>Sources</h2><ul>{% for source in article.sources %}<li><a href="{{ source.url }}">{{ source.title }}</a></li>{% endfor %}</ul></section>
+      {% if article.faqs %}<section class="mt-4"><h2>Frequently asked questions</h2>{% for faq in article.faqs %}<h3 class="h5 mt-3">{{ faq.question }}</h3><p>{{ faq.answer }}</p>{% endfor %}</section>{% endif %}
+    </article>
+  </main>
+  {% include "partials/site-footer.html" %}
+</body>
+</html>

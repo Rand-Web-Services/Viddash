@@ -21,9 +21,11 @@
         <div class="filter-pills left"><button class="active" type="button">All</button><button type="button">Tutorials</button><button type="button">Tips</button><button type="button">Product Updates</button><button type="button">News</button></div>
       </section>
       <section class="app-container blog-grid">
-        <article class="blog-card"><div class="blog-media video-bg"><i data-lucide="play-circle"></i></div><time>May 11, 2026</time><h2>How to Compress Videos Without Losing Quality</h2><p>Learn the best settings and tools to compress your videos while maintaining high quality.</p><a href="/video-compress">Read More <i data-lucide="arrow-right"></i></a></article>
-        <article class="blog-card"><div class="blog-media nature-bg"><i data-lucide="play-circle"></i></div><time>May 8, 2026</time><h2>Best Video Formats for Every Platform in 2026</h2><p>Discover which formats work best for YouTube, Instagram, TikTok, and more.</p><a href="/video-export">Read More <i data-lucide="arrow-right"></i></a></article>
-        <article class="blog-card"><div class="blog-media desk-bg"><i data-lucide="play-circle"></i></div><time>May 1, 2026</time><h2>Convert Files in Seconds with Viddash App</h2><p>Explore how our free tools can save you time and effort.</p><a href="/tools">Read More <i data-lucide="arrow-right"></i></a></article>
+        {% for article in articles %}
+        <article class="blog-card"><time datetime="{{ article.updated }}">Updated {{ article.updated }}</time><h2>{{ article.title }}</h2><p>{{ article.description }}</p><a href="{{ localized_path('/guides/' + article.slug) }}">Read guide <i data-lucide="arrow-right"></i></a></article>
+        {% else %}
+        <article class="blog-card"><h2>Find a tool for your next project</h2><p>Explore conversion, compression, and transcript tools. Product guides will appear here as they are published.</p><a href="{{ localized_path('/tools') }}">Browse tools</a></article>
+        {% endfor %}
       </section>
       <section class="app-container subscribe-card">
         <i data-lucide="mail"></i>

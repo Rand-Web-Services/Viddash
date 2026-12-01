@@ -20,6 +20,7 @@
       </section>
 
       <section class="app-container mini-card-grid">
+        {% for article in articles %}<a class="mini-card" href="{{ localized_path('/guides/' + article.slug) }}"><h2>{{ article.title }}</h2><p>{{ article.description }}</p></a>{% endfor %}
         <a class="mini-card" href="/video-converter"><i data-lucide="file-video"></i><h2>Convert Videos</h2><p>Choose MP4, WebM, MOV, AVI, MKV, or GIF based on where the file will be used.</p></a>
         <a class="mini-card" href="/video-compress"><i data-lucide="minimize-2"></i><h2>Compress for Web</h2><p>Reduce file size while keeping enough quality for previews, ads, and landing pages.</p></a>
         <a class="mini-card" href="/video-resizer"><i data-lucide="crop"></i><h2>Resize for Social</h2><p>Export 9:16, 4:5, 1:1, and 16:9 versions for common platform placements.</p></a>

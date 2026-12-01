@@ -1,0 +1,62 @@
+{
+  "version": "2026-12-01-v1",
+  "status": "approved",
+  "approved_by": "Raphael",
+  "baseline": "measured",
+  "questions": [
+    {
+      "id": "F1",
+      "question": "How can I reduce GIF file size while keeping animation?",
+      "page": "/guides/reduce-gif-file-size"
+    },
+    {
+      "id": "F2",
+      "question": "Why is my GIF too large or too complex to compress?",
+      "page": "/guides/gif-compression-limits"
+    },
+    {
+      "id": "F3",
+      "question": "How do I get a YouTube transcript with timestamps?",
+      "page": "/youtube-transcript-generator"
+    },
+    {
+      "id": "F4",
+      "question": "Why is a YouTube transcript unavailable?",
+      "page": "/youtube-transcript-generator"
+    },
+    {
+      "id": "F5",
+      "question": "How do I compress a video to a target file size?",
+      "page": "/video-compress"
+    },
+    {
+      "id": "F6",
+      "question": "How do I convert a video into an animated GIF?",
+      "page": "/video-converter"
+    },
+    {
+      "id": "F7",
+      "question": "How do I extract audio from a video?",
+      "page": "/video-to-audio"
+    },
+    {
+      "id": "F8",
+      "question": "How do I resize a video for social media?",
+      "page": "/video-resizer"
+    },
+    {
+      "id": "F9",
+      "question": "How do I trim and merge audio files?",
+      "page": "/audio-editor"
+    },
+    {
+      "id": "F10",
+      "question": "How can I export video transcripts as subtitle files?",
+      "page": "/transcript-generator"
+    }
+  ],
+  "approved_on": "2026-12-01",
+  "approval_basis": "User instruction 'continue' after delivery of the proposed questions and two reviewed guides.",
+  "baseline_file": "content/measurements/2026-12-01-observations.json",
+  "baseline_scope": "Perplexity Agent API fast and You.com Answer API; one sample per question per API. Not consumer-app rankings."
+}

@@ -145,6 +145,10 @@ PUBLIC_PAGES = {
 
 SEO_NOINDEX_PAGES = {"login", "signup", "api-documentation"}
 SEO_INDEXED_LOCALES = {DEFAULT_LOCALE}
+from editorial import load_articles
+
+EDITORIAL_ARTICLES = {f"guides/{article['slug']}": article for article in load_articles()}
+PUBLIC_PAGES.update({path: "article.html" for path in EDITORIAL_ARTICLES})
 SEO_TOOL_PAGES = {
     "": {"category": "MultimediaApplication", "free": True},
     "tools": {"category": "MultimediaApplication", "free": True},
@@ -615,7 +619,8 @@ def build_canonical_url(path):
 def render_public_page(template_name, path=None):
     if path is not None:
         g.public_page_path = path
-    return render_template(template_name)
+    return render_template(template_name, article=EDITORIAL_ARTICLES.get(path),
+                           articles=list(EDITORIAL_ARTICLES.values()))
 
 
 @app.before_request
@@ -744,6 +749,17 @@ def build_public_page_schema(path: str, title: str, description: str) -> dict:
             ],
         })
 
+    article = EDITORIAL_ARTICLES.get(path)
+    if article:
+        graph.append({
+            "@type": "Article", "@id": f"{canonical}#article",
+            "headline": article["title"], "description": article["description"],
+            "mainEntityOfPage": canonical,
+            "author": {"@type": "Organization", "name": article["author"]},
+            "publisher": {"@id": f"{root}/#organization"},
+            "datePublished": article["published"], "dateModified": article["updated"],
+        })
+
     tool = SEO_TOOL_PAGES.get(path)
     if tool:
         free = bool(tool["free"])
@@ -769,6 +785,8 @@ def build_public_page_schema(path: str, title: str, description: str) -> dict:
         })
 
     faqs = SEO_PAGE_FAQS.get(path)
+    if article:
+        faqs = [(faq["question"], faq["answer"]) for faq in article.get("faqs", [])]
     if faqs:
         graph.append({
             "@type": "FAQPage",
@@ -2565,6 +2583,14 @@ def page_guides():
     return render_public_page("guides.html", "guides")
 
 
+@app.get("/guides/<slug>")
+def page_article(slug):
+    path = f"guides/{slug}"
+    if path not in EDITORIAL_ARTICLES:
+        abort(404)
+    return render_public_page("article.html", path)
+
+
 @app.get("/help-center")
 def page_help_center():
     return render_public_page("help-center.html", "help-center")
@@ -2613,7 +2639,8 @@ Sitemap: {base}/sitemap.xml
 
 @app.get("/llms.txt")
 def llms_txt():
-    return Response(render_template("llms.txt", base=app_base_url()), mimetype="text/plain")
+    return Response(render_template("llms.txt", base=app_base_url(),
+                                   articles=list(EDITORIAL_ARTICLES.values())), mimetype="text/plain")
 
 
 @app.get("/llm.txt")
@@ -2638,13 +2665,15 @@ def sitemap_xml():
             continue
         for locale in locales:
             loc = url_for_locale(path, locale)
+            article = EDITORIAL_ARTICLES.get(path)
+            lastmod = f"<lastmod>{article['updated']}</lastmod>" if article else ""
             alternates = "".join(
                 f'<xhtml:link rel="alternate" hreflang="{alt_locale}" href="{escape(url_for_locale(path, alt_locale), quote=True)}" />'
                 for alt_locale in locales
             )
             alternates += f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(url_for_locale(path, DEFAULT_LOCALE), quote=True)}" />'
             items.append(
-                f"  <url><loc>{escape(loc, quote=True)}</loc>{alternates}</url>\n"
+                f"  <url><loc>{escape(loc, quote=True)}</loc>{lastmod}{alternates}</url>\n"
             )
     xml = (
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"

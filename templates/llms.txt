@@ -50,6 +50,12 @@ Video compression uses target file sizes and bitrate settings; smaller targets c
 - [About]({{ base }}/about): Information about Viddash.
 - [Contact]({{ base }}/contact): Contact and support information.
 
+{% if articles %}
+## Product guides
+
+{% for article in articles %}- [{{ article.title }}]({{ base }}/guides/{{ article.slug }}): {{ article.description }}
+{% endfor %}
+{% endif %}
 ## Policies and discovery
 
 - [Privacy Policy]({{ base }}/privacy): Privacy and data handling information.

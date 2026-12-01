@@ -7,6 +7,7 @@ __pycache__/
 .env
 .venv/
 .git/
+.private/
 .gitignore
 node_modules/
 ffmpeg/

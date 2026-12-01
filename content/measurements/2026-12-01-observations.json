@@ -1,0 +1,378 @@
+[
+  {
+    "id": "Perplexity Agent API:a7714acf6e3649d2835e852524799793",
+    "question_id": "F1",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:17:36+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To shrink an animated GIF while keeping it animated, try these steps—preview after each change so you can stop before the motion or image quality suffers:\n\n- **Crop empty space and resize** to the smallest dimensions you need; fewer pixels across every frame usually means a smaller file.[1]\n- **Trim unnecessary beginning or ending frames**, and remove duplicate frames. If the motion still looks smooth, drop some frames and adjust their delays to keep the overall timing.[2]\n- **Reduce the color palette** (GIF supports up to 256 colors). Try fewer colors and check for banding or loss of detail.[2]\n- **Use frame optimization or transparency optimization** so unchanged areas between frames aren’t redundantly stored.[2][5]\n- **Apply light lossy GIF compression** if needed; it can reduce size further, but may introduce noise or dithering.[2]\n\nFor a quick workflow, use an animated-GIF optimizer: crop/resize first, then optimize frames, reduce colors, and finally test light compression. Keep the original file and compare the result for both size and playback.",
+    "citations": [
+      "https://ezgif.org/help/optimizing-gifs",
+      "https://ezgif.com/optimize",
+      "https://helpx.adobe.com/bg/photoshop/desktop/save-and-export/export-files-to-different-formats/enhance-animation-frames.html"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F1.json"
+  },
+  {
+    "id": "Perplexity Agent API:3697cd256aac408e9d4714732800f31c",
+    "question_id": "F10",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:22:41+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "Export a **timed subtitle format**—usually **SRT** or **WebVTT (VTT)**—rather than plain text. Subtitle files include the text and timestamps so a video player can sync captions to the speech.[1]\n\n1. Open the video or transcript in the editor or service where it was created.\n2. If you have only a plain transcript, convert it to captions/subtitles and check the timing; a transcript without timecodes isn’t yet a usable subtitle file.\n3. Choose **Export**, **Download**, or **Export captions**, then select **.srt** or **.vtt**. For example, in Premiere Pro, create captions from the sequence transcript, then export the caption track as SRT.[4]\n4. Review the exported file, then upload it to your video platform or use it in a video editor.\n\nSome transcription tools let you choose SRT/VTT during transcription and save the subtitle file alongside the transcript.[1] If you share the app or platform you’re using, the exact menu steps can be provided.",
+    "citations": [
+      "https://docs.aws.amazon.com/transcribe/latest/dg/subtitles.html",
+      "https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-captions.html"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F10.json"
+  },
+  {
+    "id": "Perplexity Agent API:37d37a0312494ef999f69a1a30c50231",
+    "question_id": "F2",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:20:46+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "GIFs are often hard to compress because the format stores animation as a sequence of images and uses relatively basic lossless compression, rather than modern video compression that efficiently represents motion between frames. If lots of pixels change from frame to frame, there’s little repetition for the compressor to exploit.[1][3]\n\nFile size grows especially with:\n\n- **More frames or longer duration**—more images to store.[2][4]\n- **Larger dimensions**—each frame contains more pixels; doubling both width and height means about four times as many pixels per frame.[2][4]\n- **Busy or noisy visuals**—fine detail, grain, rapid motion, and changing backgrounds leave fewer repeated patterns to compress.[3][8]\n- **Dithering**—the speckled patterns used to imitate colors can make the image harder to compress.[2][3]\n\nTo reduce the size, trim the animation, resize it to the dimensions where it will be viewed, reduce the frame rate, or use fewer colors and less dithering.[2][3] If the destination accepts video, MP4 or WebM will usually be much smaller.[4]",
+    "citations": [
+      "https://compresto.app/blog/gif-optimizer-reduce-file-size-complete-guide",
+      "https://dev.to/gotoolsonline/why-your-gif-is-30-mb-palettes-dithering-and-frame-rate-explained-4mbi",
+      "https://xyconvert.com/why-are-gifs-so-large/",
+      "https://www.xconvert.com/blog/why-is-my-gif-file-so-big",
+      "https://www.filecrisp.com/blog/why-is-my-gif-so-big"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F2.json"
+  },
+  {
+    "id": "Perplexity Agent API:de690888c4b74720985dcd9c054e49a6",
+    "question_id": "F3",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:20:59+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "On a computer, open the YouTube video, expand the description with **“…more,”** then select **Show transcript**. The transcript panel displays timestamps; click any timestamp to jump to that point in the video.[1]\n\nTo save it, select and copy the transcript text, then paste it into a document. The option to hide timestamps may appear in the transcript panel’s three-dot menu as **Toggle timestamps**.[3] If **Show transcript** isn’t available, the video may not have captions.[1]",
+    "citations": [
+      "https://support.google.com/youtube/answer/15930243?hl=en",
+      "https://www.theverge.com/24198846/youtube-video-transcribe-text-how-to"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F3.json"
+  },
+  {
+    "id": "Perplexity Agent API:f5dd9900abbd41f29d1104f8829e77be",
+    "question_id": "F4",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:21:24+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "A YouTube transcript is usually unavailable because the video has no caption track for YouTube to display. Captions may not have been added by the creator, automatic captions may still be processing, or YouTube may not be able to generate them because of the language or audio quality.[1][2]\n\nOther possibilities: the video is live or still processing, access is restricted, or the transcript option is simply hidden in the app or page layout. If it’s a new upload, check again later; otherwise, see whether **CC** is available or try opening the video on a computer.[1][4]",
+    "citations": [
+      "https://transcriptyoutube.com/guides/youtube-transcript-not-available",
+      "https://www.transkripe.com/blog/why-is-the-youtube-transcript-unavailable",
+      "https://textify.me/blog/youtube-transcript-not-showing"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F4.json"
+  },
+  {
+    "id": "Perplexity Agent API:ec6d260ff7de4ed49caf55da006af13b",
+    "question_id": "F5",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:21:50+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "Use a compressor’s **target file size** setting: enter a size slightly below the upload limit, compress, then check the finished file. Leave a little headroom—around 5%—because the result can vary slightly from the target.[1][4][7]\n\nIf you need to calculate settings manually:\n\n1. Set a target below the maximum size, allowing for audio and file overhead.\n2. Estimate the total bitrate: **target size in MB × 8 ÷ video duration in seconds = bitrate in Mbps**.[7]\n3. Subtract the audio bitrate from that total to estimate the video bitrate; encode at the resulting video bitrate.\n4. Check the output size and playback. If it’s still too large, trim unwanted footage or reduce resolution, then encode again from the original.[4][5]\n\nFor example, a 60-second video targeting 25 MB has about 3.3 Mbps total bitrate before allowing for audio and overhead. If the file looks too degraded at that bitrate, shortening the clip or lowering its resolution may preserve better-looking results.[9]",
+    "citations": [
+      "https://www.compress2go.com/compress-video",
+      "https://deus.video/resources/compress-video-to-target-file-size/",
+      "https://smaller.video/",
+      "https://compressvid.io/blog/how-to-compress-a-video",
+      "https://leadcanal.com/how-compress-video-file/"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F5.json"
+  },
+  {
+    "id": "Perplexity Agent API:5c58ef68522b490487c13e1652747d6d",
+    "question_id": "F6",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:22:08+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "The easiest way is to use a video-to-GIF converter in your browser:\n\n1. Open a converter such as Ezgif or Adobe Express.\n2. Upload your video.\n3. Trim it to the section you want, then choose the size and frame rate.\n4. Convert it and download the GIF.[1][3]\n\nFor a smaller file, use a short clip and lower the frame rate or dimensions; those settings reduce file size.[1][4] If the video is private, choose a tool that processes it locally in your browser rather than uploading it to a server.[1]",
+    "citations": [
+      "https://ezgif.com/video-to-gif",
+      "https://www.adobe.com/express/feature/video/convert/video-to-gif",
+      "https://ezgif.com/help/how-to-make-gif"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F6.json"
+  },
+  {
+    "id": "Perplexity Agent API:fe312041a01442d88344aad7c0880aaa",
+    "question_id": "F7",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:22:15+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "Use a video editor or media player to export the video’s soundtrack as an audio file:\n\n- **VLC (Windows, Mac, Linux):** Go to **Media → Convert/Save**, add your video, choose **Convert**, select an audio profile such as MP3, pick a destination, and click **Start**.[7]\n- **Mac:** Open the video in QuickTime Player and choose **File → Export As → Audio Only**.[5]\n- **Command line with FFmpeg:** Run `ffmpeg -i input.mp4 output.mp3`, replacing the filenames as needed.[3]\n\nChoose **MP3** for a smaller, widely compatible file, or **WAV** for an uncompressed export.[1] If the video is private, use an offline app rather than uploading it to an online converter.",
+    "citations": [
+      "https://riverside.com/blog/how-to-extract-audio-from-video",
+      "https://cloudinary.com/guides/front-end-development/ffmpeg-extract-audio",
+      "https://www.technobezz.com/how-to-extract-audio-from-a-video-file",
+      "https://filmora.wondershare.com/video-editing-tips/extract-audio-from-video.html"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F7.json"
+  },
+  {
+    "id": "Perplexity Agent API:a3e73e24b9294ac8aaf6703ec6baa1b1",
+    "question_id": "F8",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:22:22+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "Choose the **aspect ratio for the destination**, then crop or fit the video to that frame and export a copy.\n\n1. Open a video editor or online resizer and upload your clip.\n2. Select a platform preset, or enter dimensions. Common starting points are **9:16 (1080 × 1920)** for TikTok, Reels, and Stories; **16:9 (1920 × 1080)** for standard YouTube videos; and **4:5 (1080 × 1350)** for portrait feed posts.[7]\n3. Adjust the framing so faces, text, and other important details aren’t cut off. If the aspect ratio changes, choose whether to crop, fit the full video with bars, or use a blurred background.[2][7]\n4. Preview the result, export, and check it on a phone before posting.\n\nFor example, Adobe Express lets you upload a video, choose a social platform or custom size, adjust the scale, and download the resized clip.[1]",
+    "citations": [
+      "https://helpx.adobe.com/ca/express/using/resize-video.html",
+      "https://www.adobe.com/express/feature/video/resize",
+      "https://www.bannerbear.com/tools/video/free-online-video-resize-tool-no-watermark/"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F8.json"
+  },
+  {
+    "id": "Perplexity Agent API:4f9177736f0e4132a365284c323b6449",
+    "question_id": "F9",
+    "question_version": "2026-12-01-v1",
+    "engine": "Perplexity Agent API",
+    "model": "openai/gpt-6-luna",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:22:28+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "Use an audio editor (such as Audacity) or a browser-based audio tool. The basic workflow is:\n\n1. **Trim:** Open a file, select the section you want to keep on its waveform, and preview it. Set precise start and end times if the editor offers them, then apply the trim. [2][3]\n2. **Add and arrange:** Import the other files and put them in the order you want them to play. [2][3]\n3. **Choose the joins:** Place clips end-to-end for a continuous track, or add a short silence or crossfade between them for smoother transitions. [2][5]\n4. **Preview and export:** Listen to the full result, then export it as one audio file in your preferred format, such as MP3 or WAV. [2][5]\n\nFor private or sensitive recordings, prefer a desktop editor over uploading files to an online service.",
+    "citations": [
+      "https://toolstudio.in/tools/73/audio-merger",
+      "https://donstools.com/audio-trim-merge",
+      "https://www.tunepocket.com/audio-joiner/"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\pplx-F9.json"
+  },
+  {
+    "id": "You.com Answer API:a46747e273ac47e89eabd42077092e7f",
+    "question_id": "F1",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:18:37.958577+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To make a GIF smaller without losing its animation you combine four simple steps: (1) **Trim the clip** to the shortest useful length so unnecessary frames are removed; (2) **Resize the dimensions** – cutting the width to about 480 px (or halving it) reduces pixel data dramatically; (3) **Drop frames or lower the frame rate** while **keeping the total duration the same** by increasing each remaining frame’s delay, which halves the data but preserves playback length; and (4) **Reduce the color palette** (e.g., to 128 colors) which can shave another 40‑60 % size. Using these levers in order—trim, resize, lower frame rate, then palette optimization—will shrink most GIFs by 50‑70 % while the animation remains intact. [[1, 2]]",
+    "citations": [
+      "https://imgscale.net/pixellab/blog/gif-file-size-reduction-guide",
+      "https://shiftfile.io/blog/how-to-reduce-gif-file-size"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F1.json"
+  },
+  {
+    "id": "You.com Answer API:2e2a930ae36a4f6ebf116384eac998fe",
+    "question_id": "F10",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:20:56.880463+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To export a video transcript as a subtitle file, first upload or drag‑and‑drop the video into a transcription tool. After the AI generates the transcript, review and edit the text if needed. Then use the export option to download the transcript in a subtitle format such as SRT or VTT, which can be uploaded to video platforms or used in video editors. [[1, 2, 3, 4]]",
+    "citations": [
+      "https://transcriptly.org/services/video-to-vtt",
+      "https://transcriptly.org/services/mov-to-srt",
+      "https://instanttranscriber.com/use-cases/how-to-create-subtitles-from-video",
+      "https://sonix.ai/automated-subtitles-and-captions"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F10.json"
+  },
+  {
+    "id": "You.com Answer API:92dde624a7e248678b739559be424d87",
+    "question_id": "F2",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:20:12.774793+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "A GIF can be too large or too complex to compress because of the way the format works: it stores every animation frame as a full‑size image, so more frames (high frame‑rate or long duration) directly increase size. High resolution adds millions of pixels per frame, further inflating the data. The format is limited to a 256‑color palette, and when the source contains many colors, gradients, or photographic detail the LZW lossless compression and any dithering used to approximate colors compress very poorly. Since GIFs lack inter‑frame compression, none of the redundancy between frames is exploited, making complex or color‑rich content (photos, videos, gradients) especially large and hard to shrink. [[1]]",
+    "citations": [
+      "https://gif.new/blog/why-is-my-gif-so-large"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F2.json"
+  },
+  {
+    "id": "You.com Answer API:27950c2adf424d818e8f8b637fa5d0e5",
+    "question_id": "F3",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:21:00.256423+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To get a YouTube transcript with timestamps, open the video on desktop, click \"...more\" under the title, then click \"Show transcript\" – the panel that appears shows a timestamp beside every line. To copy it, click inside the panel, select all (Ctrl + A or Cmd + A), copy (Ctrl + C or Cmd + C), and paste into a text editor; the timestamps will be retained. [[1]]",
+    "citations": [
+      "https://meetclaras.com/blog/youtube-transcript-with-timestamps"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F3.json"
+  },
+  {
+    "id": "You.com Answer API:247bf81da97e4f2f86e6db01a56ff456",
+    "question_id": "F4",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:19:28.526661+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "A YouTube transcript is unavailable because either the video has no caption track (no captions were generated or uploaded), the creator has disabled captions/transcript access, or YouTube has not yet finished processing the subtitles. [[1]]",
+    "citations": [
+      "https://www.transkripe.com/blog/why-is-the-youtube-transcript-unavailable"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F4.json"
+  },
+  {
+    "id": "You.com Answer API:b36ab1ccfab945139f24ef27591f2867",
+    "question_id": "F5",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:21:20.945396+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To compress a video to a specific file‑size, select the “Target a file size” (or similar) option, enter the desired size (either as a percentage of the original or as an exact MB value), then run the compression. Typically you:\n1️⃣ Choose the video file (e.g., “Choose Files”).\n2️⃣ Set the target size – either a percentage (e.g., 25 % for a 100 MB file → 25 MB) or an exact MB ceiling.\n3️⃣ Start the compression (e.g., “Compress Now!” or “Compress Video”).\n4️⃣ When finished, download the compressed file.\nIf you prefer a command‑line approach, calculate the required video bitrate from the target size and duration, then perform a two‑pass FFmpeg encode using that bitrate.\nThese steps let you hit an exact size limit for email, messaging apps, or any other upload constraint. [[1, 2, 3, 4]]",
+    "citations": [
+      "https://www.freeconvert.com/video-compressor",
+      "https://vidshift.io/compress/",
+      "https://smaller.video/",
+      "https://rendobar.com/blog/compress-video-target-size/"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F5.json"
+  },
+  {
+    "id": "You.com Answer API:a1430637551c48c09bc22e9ccb150bf8",
+    "question_id": "F6",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:21:00.231785+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To convert a video into an animated GIF, upload the video file (e.g., MP4, MOV, WebM) using the \"Choose Files\" or drag‑and‑drop area, trim or select the portion you want, optionally adjust settings like frame rate, resolution, or loop count, then click the \"Convert to GIF\" button. When the process finishes, download the resulting GIF. [[1, 2, 3]]",
+    "citations": [
+      "https://www.freeconvert.com/convert/video-to-gif",
+      "https://www.img2go.com/convert-video-to-gif",
+      "https://tools4edit.com/video-to-gif/"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F6.json"
+  },
+  {
+    "id": "You.com Answer API:fb8b50b72f6341a6933e26618b570d85",
+    "question_id": "F7",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:20:31.282304+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To extract audio from a video, upload the video file to an audio‑extraction tool (online or desktop), then click the “Extract Audio” (or similar) button and download the resulting audio file (e.g., MP3 or WAV). This typically involves three steps: choose or drag‑and‑drop the video, start the extraction, and save the downloaded audio. [[1, 2]]",
+    "citations": [
+      "https://restream.io/tools/audio-extractor",
+      "https://hinoter.com/blog/extract-audio-from-video"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F7.json"
+  },
+  {
+    "id": "You.com Answer API:8b99c25f12b44313b000953eff016a30",
+    "question_id": "F8",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:20:19.388449+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To resize a video for social media, first upload the video to a resizer (e.g., Canva or Kapwing). Then use the tool’s **Resize** or **Resize Canvas** button to pick a preset size for the platform you need (Instagram Story/Reels, TikTok, Facebook, YouTube, etc.) or enter custom width and height in pixels. Adjust the crop or add bars if needed, optionally edit the clip (trim, add text, adjust volume). Finally, export or download the video as a high‑quality MP4 and share it directly to the desired social platform. [[1, 2]]",
+    "citations": [
+      "https://www.canva.com/features/video-resize/",
+      "https://www.kapwing.com/tools/resize"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F8.json"
+  },
+  {
+    "id": "You.com Answer API:d242123146b74047999742ea77641704",
+    "question_id": "F9",
+    "question_version": "2026-12-01-v1",
+    "engine": "You.com Answer API",
+    "model": "not disclosed by API",
+    "live_search": true,
+    "timestamp": "2026-12-01T16:20:42.188522+00:00",
+    "status": "success",
+    "recommended": null,
+    "api_sample": true,
+    "answer": "To trim and merge audio files, first upload the files to an online editor (e.g., Kapwing, AudioTrim, or a similar tool). In the timeline or trim mode, drag the waveform handles to select the unwanted parts and choose “Keep” (or use the trim handles) to cut those sections out. Next, switch to the merge mode (or add additional files) and place each clip on the timeline in the desired order, using the “Append file” or drag‑and‑drop feature to join them end‑to‑end. Adjust any cross‑fades, volume, or timing as needed, then export the combined track as MP3, WAV, or another format. [[1, 2, 3]]",
+    "citations": [
+      "https://www.kapwing.com/tools/merge/audio",
+      "https://audiotrim.app/",
+      "https://donstools.com/audio-trim-merge"
+    ],
+    "raw_file": ".private\\aeo\\2026-12-01\\you-F9.json"
+  }
+]

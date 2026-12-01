@@ -1,0 +1,225 @@
+{
+  "author": "Viddash",
+  "status": "published",
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "sources": [
+    {
+      "title": "Viddash GIF Compressor",
+      "url": "https://viddash.app/gif-compress"
+    },
+    {
+      "title": "GIF compression implementation and limits",
+      "url": "https://github.com/Rand-Web-Services/Viddash/blob/8ec36a1/gif_compression.py"
+    }
+  ],
+  "tool_path": "/gif-compress",
+  "cta": "Open GIF Compressor",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "GIF compression requires sign-in and accepts uploads up to 25 MB.",
+      "source": "app.py::gif_compress; templates/gif-compress.html",
+      "excerpt": "@require_login\ndata = file.read(MAX_IMAGE_BYTES + 1)\nGIF files must be 25 MB or smaller.",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "@require_login",
+        "data = file.read(MAX_IMAGE_BYTES + 1)",
+        "GIF files must be 25 MB or smaller."
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "Users can select 25, 50, 75, or 100 percent dimensions and 32, 64, 128, or 256 colours.",
+      "source": "gif_compression.py::compress_gif",
+      "excerpt": "if scale not in (25, 50, 75, 100) or colors not in (32, 64, 128, 256):",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "if scale not in (25, 50, 75, 100) or colors not in (32, 64, 128, 256):"
+      ]
+    },
+    {
+      "id": "C3",
+      "claim": "The compressor automatically shrinks output dimensions to fit a 40-million-pixel output budget.",
+      "source": "gif_compression.py::compress_gif",
+      "excerpt": "MAX_OUTPUT_PIXELS = 40_000_000\nratio = min(scale / 100, math.sqrt(MAX_OUTPUT_PIXELS / (width * height * count)))",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "MAX_OUTPUT_PIXELS = 40_000_000",
+        "ratio = min(scale / 100, math.sqrt(MAX_OUTPUT_PIXELS / (width * height * count)))"
+      ]
+    },
+    {
+      "id": "C4",
+      "claim": "The compressor preserves duration and loop metadata and uses a transparent palette index.",
+      "source": "gif_compression.py::compress_gif; test_gif_compression.py",
+      "excerpt": "durations.append(source.info.get(\"duration\", 0))\noptions = {\"loop\": loop} if loop is not None else {}\nframe.info[\"transparency\"] = 255",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "durations.append(source.info.get(\"duration\", 0))",
+        "options = {\"loop\": loop} if loop is not None else {}",
+        "frame.info[\"transparency\"] = 255"
+      ]
+    },
+    {
+      "id": "C5",
+      "claim": "An output larger than the input is replaced with the original GIF.",
+      "source": "gif_compression.py::compress_gif",
+      "excerpt": "return result if len(result) < len(data) else data",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "return result if len(result) < len(data) else data"
+      ]
+    },
+    {
+      "id": "C6",
+      "claim": "Accepted GIFs are limited to 2000 frames, 16 million pixels per frame, and one billion total pixels.",
+      "source": "gif_compression.py",
+      "excerpt": "MAX_FRAME_PIXELS = 16_000_000\nMAX_SOURCE_PIXELS = 1_000_000_000\nMAX_FRAMES = 2000",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "MAX_FRAME_PIXELS = 16_000_000",
+        "MAX_SOURCE_PIXELS = 1_000_000_000",
+        "MAX_FRAMES = 2000"
+      ]
+    },
+    {
+      "id": "C7",
+      "claim": "The UI shows input and output file sizes, percentage savings, an animated preview, and a download link.",
+      "source": "static/gif-compress.js",
+      "excerpt": "const saved = Math.max(0, (1 - blob.size / file.size) * 100);\ndocument.getElementById('gifSizes').textContent = `${size(file.size)} → ${size(blob.size)} (${saved.toFixed(1)}% smaller)`;\ndocument.getElementById('gifPreview').src = previewUrl;\ndownload.href = previewUrl;",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "const saved = Math.max(0, (1 - blob.size / file.size) * 100);",
+        "document.getElementById('gifSizes').textContent = `${size(file.size)} → ${size(blob.size)} (${saved.toFixed(1)}% smaller)`;",
+        "document.getElementById('gifPreview').src = previewUrl;",
+        "download.href = previewUrl;"
+      ]
+    },
+    {
+      "id": "C8",
+      "claim": "The default controls select 75 percent dimensions and 128 colours. The catalog links to GIF Compressor under Compress.",
+      "source": "templates/gif-compress.html; templates/tools.html",
+      "excerpt": "<option value=\"75\" selected>75% of original</option>\n<option value=\"128\" selected>128 — balanced</option>\n<h2>Compress</h2>\nhref=\"/gif-compress\"",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "<option value=\"75\" selected>75% of original</option>",
+        "<option value=\"128\" selected>128 — balanced</option>",
+        "<h2>Compress</h2>",
+        "href=\"/gif-compress\""
+      ]
+    },
+    {
+      "id": "C9",
+      "claim": "The current form sends dimensions and colours, with no target-size setting. It displays the resulting size after processing.",
+      "source": "static/gif-compress.js; templates/gif-compress.html",
+      "excerpt": "data.append('scale', document.getElementById('gifScale').value);\ndata.append('colors', document.getElementById('gifColors').value);",
+      "checked": "2026-12-01",
+      "verdict": "supported",
+      "excerpts": [
+        "data.append('scale', document.getElementById('gifScale').value);",
+        "data.append('colors', document.getElementById('gifColors').value);"
+      ]
+    }
+  ],
+  "review": {
+    "approved_by": "Raphael",
+    "approved_on": "2026-12-01",
+    "approval_basis": "User instruction 'continue' after delivery of the proposed questions and two reviewed guides.",
+    "open_items": [],
+    "independent_reviews": "Factual and reader reviews completed; findings resolved before publication.",
+    "content_digest": "9b4a2545f72ba759f56d967c597c4bf0b5c7c24094950ee8b7e2f9e2d3b694eb"
+  },
+  "slug": "reduce-gif-file-size",
+  "title": "How to reduce GIF file size while keeping animation",
+  "description": "Use Viddash to reduce GIF dimensions and colours, preview the animation, and compare file sizes before downloading.",
+  "question_id": "F1",
+  "answer": "Viddash reduces animated GIF file size by lowering dimensions and colour count. Upload your GIF, choose the settings, and compare the output size while checking the animated preview.",
+  "claim_ids": [
+    "C2",
+    "C7"
+  ],
+  "sections": [
+    {
+      "heading": "Compress your GIF in Viddash",
+      "paragraphs": [
+        "Open GIF Compressor from All Tools, under Compress. Sign in with a free account, then choose a GIF file up to 25 MB.",
+        "Start with the default 75% dimensions and 128 colours. These are starting settings, not a promise of a particular file size or visual result."
+      ],
+      "steps": [
+        "Choose your GIF file.",
+        "Select the percentage of the original dimensions to keep.",
+        "Select a colour count.",
+        "Choose Compress GIF and wait for the result.",
+        "Compare the original size and output size, check the animation, then download the GIF."
+      ],
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "heading": "Choose smaller dimensions or fewer colours",
+      "paragraphs": [
+        "The dimensions selector offers original size, 75%, 50%, or 25% of the original width and height. The colour selector offers 256, 128, 64, or 32 colours. Smaller settings trade dimensions and colour detail for a more compact output.",
+        "Change one setting at a time and compare the preview. If the text or edges become difficult to read, try a larger dimension setting or a higher colour count. Large animations may be resized further automatically to fit the processing budget."
+      ],
+      "claim_ids": [
+        "C2",
+        "C3",
+        "C7"
+      ]
+    },
+    {
+      "heading": "Check the animation before downloading",
+      "paragraphs": [
+        "The compressor carries animation timing and looping metadata into the output and retains transparency. Inspect the preview for the parts that matter to your file, such as moving text, transparent edges, or small interface details.",
+        "If the compressed output would be larger, Viddash returns the original GIF. The result then shows no file-size saving; try smaller dimensions or fewer colours."
+      ],
+      "claim_ids": [
+        "C4",
+        "C5",
+        "C7"
+      ]
+    },
+    {
+      "heading": "A target size needs a comparison",
+      "paragraphs": [
+        "The current GIF compressor offers dimension and colour controls. It does not offer a target-size input or guarantee a result below an attachment limit. Compare the displayed output size with the limit you need to meet, and try another setting if necessary."
+      ],
+      "claim_ids": [
+        "C2",
+        "C7",
+        "C9"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I keep the original dimensions?",
+      "answer": "Yes. Choose Original size in the dimensions selector. Large animations may still be resized further automatically to fit the output memory budget.",
+      "claim_ids": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "question": "Why did the download have the same size?",
+      "answer": "Viddash returns the original when the compressed version would be larger. Try fewer colours or smaller dimensions if you need a stronger reduction.",
+      "claim_ids": [
+        "C2",
+        "C5"
+      ]
+    }
+  ]
+}

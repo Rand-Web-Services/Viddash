@@ -27,3 +27,6 @@ logs/
 ffmpeg/
 New folder/
 .agents/
+
+# Private AI-search provider exports
+.private/

@@ -1,0 +1,47 @@
+{
+  "state": "measured",
+  "question_set_version": "2026-12-01-v1",
+  "question_approval": "approved",
+  "observation_range": {
+    "start": "2026-12-01T16:17:36+00:00",
+    "end": "2026-12-01T16:22:41+00:00"
+  },
+  "questions_with_successful_answers": [
+    "F1",
+    "F10",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+  ],
+  "questions_without_successful_answers": [],
+  "groups": [
+    {
+      "engine": "Perplexity Agent API",
+      "model": "openai/gpt-6-luna",
+      "live_search": true,
+      "answers": 10,
+      "named": 0,
+      "recommended": 0,
+      "recommendation_unknown": 10,
+      "cited": 0,
+      "failed": 0
+    },
+    {
+      "engine": "You.com Answer API",
+      "model": "not disclosed by API",
+      "live_search": true,
+      "answers": 10,
+      "named": 0,
+      "recommended": 0,
+      "recommendation_unknown": 10,
+      "cited": 0,
+      "failed": 0
+    }
+  ],
+  "note": "Name presence, reviewed recommendation, and citation are separate metrics. These are monitored questions, not measured user search demand."
+}
