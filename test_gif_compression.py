@@ -1,6 +1,7 @@
 import io
 import random
 import unittest
+from unittest import mock
 
 from PIL import Image
 
@@ -56,8 +57,30 @@ class GifCompressionTests(unittest.TestCase):
     def test_rejects_excessive_decoded_work(self):
         output = io.BytesIO()
         Image.new('P', (6500, 6500)).save(output, format='GIF')
-        with self.assertRaisesRegex(ValueError, 'too complex'):
+        with self.assertRaisesRegex(ValueError, 'dimensions are too large'):
             compress_gif(output.getvalue())
+
+    def test_large_animation_is_automatically_resized(self):
+        # Exercise the same budget calculation with a small deterministic input.
+        with mock.patch('gif_compression.MAX_OUTPUT_PIXELS', 6000):
+            result = compress_gif(animated_gif(), 100, 64)
+        with Image.open(io.BytesIO(result)) as image:
+            self.assertEqual(image.n_frames, 3)
+            self.assertLessEqual(image.width * image.height * image.n_frames, 6000)
+            self.assertAlmostEqual(image.width / image.height, 100 / 80, delta=0.05)
+
+    def test_accepts_more_than_500_frames(self):
+        frames = [Image.new('RGB', (8, 8), 'red' if i % 2 else 'blue') for i in range(501)]
+        original = io.BytesIO()
+        frames[0].save(original, format='GIF', save_all=True, append_images=frames[1:], duration=40, loop=0)
+        with Image.open(io.BytesIO(compress_gif(original.getvalue(), 50, 32))) as image:
+            self.assertEqual(image.n_frames, 501)
+            self.assertEqual(image.info['duration'], 40)
+
+    def test_rejects_excessive_source_decoding(self):
+        with mock.patch('gif_compression.MAX_SOURCE_PIXELS', 100):
+            with self.assertRaisesRegex(ValueError, 'too long or too high-resolution'):
+                compress_gif(animated_gif())
 
     def test_rejects_invalid_input_and_settings(self):
         for data, scale, colors in [(b'bad', 75, 128), (animated_gif(), 0, 128),

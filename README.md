@@ -10,7 +10,7 @@ Viddash is a free, lightweight video downloader and transcriber powered by Flask
   - Export as JSON, SRT, VTT, or plain text
   - Supports multiple languages
 - **Image Resizing**: Batch resize images with SEO-friendly filenames
-- **GIF Compression**: Visit `/gif-compress` to reduce animated GIF dimensions and colours, preview savings, and download the result. Free sign-in required; uploads up to 25 MB, 500 frames, and 40 million total frame pixels. Animation timing, looping, and transparency are retained; already smaller originals are returned unchanged.
+- **GIF Compression**: Visit `/gif-compress` to reduce animated GIF dimensions and colours, preview savings, and download the result. Free sign-in required; uploads up to 25 MB and 2,000 frames, with automatic resizing for large animations. Decoding is limited to 16 megapixels per frame and one billion total source pixels; output frames share a 40-million-pixel memory budget. Animation timing, looping, and transparency are retained; already smaller originals are returned unchanged.
 - **Private Video Support**: Use cookies to access age-restricted or private videos
 - **Built with Flask + Bootstrap** on Windows
 

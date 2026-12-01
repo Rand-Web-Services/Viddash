@@ -1,7 +1,13 @@
 """Bounded, in-memory animated GIF compression."""
 import io
+import math
 
 from PIL import Image, UnidentifiedImageError
+
+MAX_FRAME_PIXELS = 16_000_000
+MAX_SOURCE_PIXELS = 1_000_000_000
+MAX_OUTPUT_PIXELS = 40_000_000
+MAX_FRAMES = 2000
 
 
 def compress_gif(data, scale=75, colors=128):
@@ -12,11 +18,16 @@ def compress_gif(data, scale=75, colors=128):
             if source.format != "GIF":
                 raise ValueError("Upload a valid GIF file.")
             width, height = source.size
-            # Bound decoded work and retained frame memory before processing.
+            # Bound decoding separately from the much smaller retained output.
+            if width * height > MAX_FRAME_PIXELS:
+                raise ValueError("This GIF's dimensions are too large. Resize it below 16 megapixels per frame.")
             count = source.n_frames
-            if count > 500 or width * height * count > 40_000_000:
-                raise ValueError("This GIF is too complex. Use up to 500 frames and 40 million total frame pixels.")
-            size = (max(1, width * scale // 100), max(1, height * scale // 100))
+            if count > MAX_FRAMES or width * height * count > MAX_SOURCE_PIXELS:
+                raise ValueError("This animation is too long or too high-resolution. Try a shorter GIF or reduce its dimensions first.")
+            # Large animations automatically use smaller dimensions instead of
+            # rejecting ordinary inputs based on their uncompressed source size.
+            ratio = min(scale / 100, math.sqrt(MAX_OUTPUT_PIXELS / (width * height * count)))
+            size = (max(1, int(width * ratio)), max(1, int(height * ratio)))
             frames, durations = [], []
             loop = source.info.get("loop")
             for index in range(count):
