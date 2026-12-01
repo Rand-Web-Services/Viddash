@@ -32,6 +32,7 @@ Use this as the working map for page-level changes. The Flask app lives in `app.
 | `/video-resizer` | `templates/video-resizer.html` | Resize/crop videos to platform presets. | `POST /api/video/resize`, `POST /api/video/resize-batch` |
 | `/video-export` | `templates/video-export.html` | Multi-platform video export ZIP. | `POST /api/video/resize-batch` |
 | `/video-compress` | `templates/video-compress.html` | Batch video compression to target sizes. | `POST /api/video/compress-batch` |
+| `/gif-compress` | `templates/gif-compress.html` | Compress animated GIFs with automatic sizing, colour controls, preview, and download. | `POST /api/gif/compress` |
 | `/video-watermark` | `templates/video-watermark.html` | Add logo/text watermark to videos. | `POST /api/video/watermark` |
 | `/video-clipper` | `templates/video-clipper.html` | Cut one or more clips from a video. | `POST /api/video/clip` |
 | `/video-thumbnails` | `templates/video-thumbnails.html` | Generate thumbnail ZIP/best frame. | `POST /api/video/thumbnails` |
@@ -55,6 +56,8 @@ Use this as the working map for page-level changes. The Flask app lives in `app.
 | `/dmca` | `templates/dmca.html` | DMCA/contact page. |
 | `/robots.txt` | `app.py::robots_txt` | Robots file. |
 | `/sitemap.xml` | `app.py::sitemap_xml` | Search-engine XML sitemap. |
+| `/llms.txt` | `app.py::llms_txt`, `templates/llms.txt` | AI-readable overview with tool descriptions, access requirements, and canonical links. |
+| `/llm.txt` | `app.py::llm_txt` | Permanent redirect to `/llms.txt`. |
 | `/target=image` | `templates/index.html` | Fallback for typo-style image target path. |
 
 ## API Endpoints

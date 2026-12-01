@@ -650,7 +650,7 @@ def client_ip():
 def should_record_telemetry():
     if request.path.startswith("/static/"):
         return False
-    if request.path in {"/robots.txt", "/sitemap.xml"}:
+    if request.path in {"/robots.txt", "/sitemap.xml", "/llms.txt", "/llm.txt"}:
         return False
     return True
 
@@ -790,6 +790,7 @@ def build_public_page_schema(path: str, title: str, description: str) -> dict:
 @app.after_request
 def add_security_headers(resp: Response):
     if resp.mimetype == "text/html" and getattr(g, "public_page_path", None) is not None:
+        resp.headers.add("Link", f'<{app_base_url()}/llms.txt>; rel="describedby"; type="text/plain"')
         body = resp.get_data(as_text=True)
         locale = getattr(g, "locale", DEFAULT_LOCALE)
         body = re.sub(r'<html lang="[^"]*"', f'<html lang="{locale}"', body, count=1)
@@ -2604,9 +2605,20 @@ Disallow: /account
 Disallow: /api/
 Disallow: /auth/
 Disallow: /billing/
+# AI-readable site overview: {base}/llms.txt
 Sitemap: {base}/sitemap.xml
 """
     return Response(body, mimetype="text/plain")
+
+
+@app.get("/llms.txt")
+def llms_txt():
+    return Response(render_template("llms.txt", base=app_base_url()), mimetype="text/plain")
+
+
+@app.get("/llm.txt")
+def llm_txt():
+    return redirect("/llms.txt", code=301)
 
 
 @app.get("/sitemap.xml")
@@ -2621,7 +2633,7 @@ def sitemap_xml():
         return f"{base}/{locale}/{clean}" if clean else f"{base}/{locale}/"
 
     items = []
-    for path in PUBLIC_PAGES:
+    for path in sorted(PUBLIC_PAGES):
         if path in SEO_NOINDEX_PAGES:
             continue
         for locale in locales:
@@ -2632,12 +2644,12 @@ def sitemap_xml():
             )
             alternates += f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(url_for_locale(path, DEFAULT_LOCALE), quote=True)}" />'
             items.append(
-                f"<url><loc>{escape(loc, quote=True)}</loc>{alternates}<changefreq>weekly</changefreq><priority>0.8</priority></url>"
+                f"  <url><loc>{escape(loc, quote=True)}</loc>{alternates}</url>\n"
             )
     xml = (
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" "
-        "xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">"
+        "xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n"
         + "".join(items) +
         "</urlset>"
     )

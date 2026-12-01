@@ -1,0 +1,59 @@
+# Viddash
+
+> Viddash is a web app for downloading, converting, compressing, transcribing, and editing media. It offers public tool pages, free account features, and paid media-processing tools.
+
+Base URL: {{ base }}/
+
+Public pages describe the tools. Processing may require sign-in or a paid plan; check the tool and pricing pages for current availability. Supported downloads depend on the source platform and access permissions. Users must have permission to download or process the content.
+
+GIF compression reduces dimensions and colours while retaining animation timing, looping, and transparency. It accepts GIF uploads up to 25 MB and 2,000 frames. Large animations may be resized further automatically. Extremely large decoded animations are rejected. If compression would increase file size, the original is returned. GIF compression requires a free account.
+
+Video compression uses target file sizes and bitrate settings; smaller targets can reduce visual quality. Transcription availability and accuracy depend on the source captions, audio, and language. Do not assume that every tool is free or that every source URL can be downloaded.
+
+## Start here
+
+- [Viddash]({{ base }}/): Homepage with video downloading and image conversion.
+- [All tools]({{ base }}/tools): Searchable catalog of conversion, compression, and editing tools.
+- [Pricing]({{ base }}/pricing): Current plans, feature access, and billing information.
+
+## Compression and conversion
+
+- [GIF Compressor]({{ base }}/gif-compress): Reduce animated GIF dimensions and colours; preview and download the result.
+- [Video Compressor]({{ base }}/video-compress): Create multiple target-size video exports in a ZIP archive.
+- [Video Converter]({{ base }}/video-converter): Convert uploaded videos to formats including MP4, MOV, AVI, MKV, WebM, and GIF.
+- [Video to Audio]({{ base }}/video-to-audio): Extract or convert audio from video files or supported URLs.
+- [Platform Export]({{ base }}/video-export): Prepare multiple video sizes for social platforms.
+
+## Editing
+
+- [Audio Editor]({{ base }}/audio-editor): Trim, arrange, merge, and clean audio tracks.
+- [Video Resizer]({{ base }}/video-resizer): Resize and crop video for different dimensions and aspect ratios.
+- [Video Clipper]({{ base }}/video-clipper): Cut video clips and highlights.
+- [Video Watermark]({{ base }}/video-watermark): Add a logo or text watermark to video.
+- [Video Thumbnails]({{ base }}/video-thumbnails): Generate thumbnail images and contact sheets from video.
+- [UTM Builder]({{ base }}/utm-builder): Build campaign tracking URLs and export CSV files.
+
+## Transcripts and downloads
+
+- [Transcript Generator]({{ base }}/transcript-generator): Extract captions or transcribe uploaded media and supported video URLs; export transcripts and subtitle formats.
+- [YouTube Transcript Studio]({{ base }}/youtube-transcript-generator): Work with available YouTube captions, timestamps, and chapters.
+- [YouTube Downloader]({{ base }}/youtube-downloader): Download options for supported YouTube videos.
+- [Facebook Downloader]({{ base }}/facebook-downloader): Download options for supported Facebook videos.
+- [TikTok Downloader]({{ base }}/tiktok-downloader): Download options for supported TikTok videos.
+
+## Help and company
+
+- [FAQ]({{ base }}/faq): Frequently asked questions about Viddash.
+- [Help Center]({{ base }}/help-center): Help with uploads, downloads, and tool usage.
+- [Guides]({{ base }}/guides): Media workflow guides.
+- [Resources]({{ base }}/resources): Product resources and workflow information.
+- [About]({{ base }}/about): Information about Viddash.
+- [Contact]({{ base }}/contact): Contact and support information.
+
+## Policies and discovery
+
+- [Privacy Policy]({{ base }}/privacy): Privacy and data handling information.
+- [Terms of Service]({{ base }}/terms): Service terms and permitted use.
+- [DMCA]({{ base }}/dmca): Copyright and takedown information.
+- [XML sitemap]({{ base }}/sitemap.xml): Canonical indexable public pages; incomplete translations and account pages are excluded.
+- [Robots]({{ base }}/robots.txt): Crawler rules. This overview does not grant access to private pages or APIs.
