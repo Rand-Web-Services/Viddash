@@ -1,0 +1,22 @@
+{
+  "property": "sc-domain:viddash.app",
+  "submission_http_status": 204,
+  "verified": {
+    "path": "https://viddash.app/sitemap.xml",
+    "lastSubmitted": "2026-12-01T16:25:11.764Z",
+    "isPending": false,
+    "isSitemapsIndex": false,
+    "type": "sitemap",
+    "lastDownloaded": "2026-12-01T16:25:12.898Z",
+    "warnings": "0",
+    "errors": "0",
+    "contents": [
+      {
+        "type": "web",
+        "submitted": "30",
+        "indexed": "0"
+      }
+    ]
+  },
+  "note": "Submission and sitemap processing succeeded. The sitemap indexed field is not a reliable current count of indexed pages."
+}
