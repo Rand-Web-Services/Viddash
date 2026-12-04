@@ -145,6 +145,7 @@ PUBLIC_PAGES = {
 
 SEO_NOINDEX_PAGES = {"login", "signup", "api-documentation"}
 SEO_INDEXED_LOCALES = {DEFAULT_LOCALE}
+SEO_PAGE_UPDATED = {"youtube-transcript-generator": "2026-12-04"}
 from editorial import load_articles
 
 EDITORIAL_ARTICLES = {f"guides/{article['slug']}": article for article in load_articles()}
@@ -282,13 +283,16 @@ SEO_PAGE_FAQS = {
         ),
     ],
     "youtube-transcript-generator": [
+        ("Can I download a YouTube transcript with timestamps?", "Yes. In Viddash, choose SRT or VTT and select Export to download caption segments with start and end times. TXT exports the transcript text without those timing cues."),
+        ("Does every word have a clickable timestamp?", "No. The Transcript view links each displayed block to its start time on YouTube. The link rounds down to a whole second, so check the video when you need a precise edit point."),
+        ("Can I export YouTube chapter drafts too?", "Yes. Choose Chapters in the export menu for a separate text file containing chapter start times and titles. Review the draft against the source video before using it."),
         (
             "How do I get a transcript from a YouTube video?",
             "Paste a public YouTube video URL and choose a caption language. Viddash retrieves an available caption track, removes rolling-caption duplication, and builds a searchable transcript linked to the original timestamps.",
         ),
         (
             "What makes Viddash Transcript Studio different?",
-            "Every paragraph, chapter draft, and key moment keeps its source timestamp. You can search the transcript, jump to the exact moment on YouTube, inspect keywords and reading time, and export standard caption formats.",
+            "Every paragraph, chapter draft, and key moment keeps its source timestamp. You can search the transcript, open the start of the relevant transcript block, inspect keywords and reading time, and export standard caption formats.",
         ),
         (
             "Can Viddash transcribe a YouTube video without captions?",
@@ -2682,7 +2686,8 @@ def sitemap_xml():
         for locale in locales:
             loc = url_for_locale(path, locale)
             article = EDITORIAL_ARTICLES.get(path)
-            lastmod = f"<lastmod>{article['updated']}</lastmod>" if article else ""
+            modified = article['updated'] if article else SEO_PAGE_UPDATED.get(path)
+            lastmod = f"<lastmod>{modified}</lastmod>" if modified else ""
             alternates = "".join(
                 f'<xhtml:link rel="alternate" hreflang="{alt_locale}" href="{escape(url_for_locale(path, alt_locale), quote=True)}" />'
                 for alt_locale in locales

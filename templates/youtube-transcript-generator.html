@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>YouTube Transcript Generator with Timestamps & Chapters - Viddash</title>
-    <meta name="description" content="Generate a searchable YouTube transcript with clickable timestamps, chapter drafts, key moments, keywords, and SRT, VTT, TXT, or JSON exports." />
+    <meta name="description" content="Use Viddash to create a searchable YouTube transcript, open source timestamps, and export timed SRT or VTT captions instead of untimed text." />
     <link rel="canonical" href="https://viddash.app/youtube-transcript-generator" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
     <link href="/static/styles.css?v=2.2" rel="stylesheet" />
-    <link href="/static/youtube-transcript.css?v=1.0" rel="stylesheet" />
+    <link href="/static/youtube-transcript.css?v=1.1" rel="stylesheet" />
   </head>
   <body class="yt-studio-page">
     {% include "partials/site-header.html" %}
@@ -20,7 +20,7 @@
         <div class="yt-hero-copy">
           <p class="yt-eyebrow"><span></span> YouTube Transcript Studio</p>
           <h1>Every word,<br><em>backed by a moment.</em></h1>
-          <p>Generate a searchable transcript, then jump from every paragraph, chapter draft, and key quote to the exact timestamp in the original YouTube video.</p>
+          <p>To get a YouTube transcript with timestamps in Viddash, sign in, paste the video URL, choose a caption language, and select Build transcript project. Open a timestamp beside a transcript block to return to that moment on YouTube, or export SRT or VTT to keep caption timings.</p>
           <div class="yt-proof-row">
             <span><i data-lucide="link-2"></i> Source-linked</span>
             <span><i data-lucide="captions"></i> Caption-first</span>
@@ -104,6 +104,10 @@
         </div>
       </section>
 
+<section class="yt-walkthrough app-container"><h2>How do I get a YouTube transcript with timestamps?</h2><p>Viddash keeps source links beside the transcript blocks, so you can return to the video while reading or checking a passage. Use a video you are authorized to process.</p><ol><li>Sign in to Viddash and open YouTube Transcript Studio.</li><li>Paste the YouTube video URL into YouTube video URL.</li><li>Choose a Caption language, or leave Best available selected.</li><li>Select Build transcript project. When the project is ready, open the Transcript view.</li><li>Use Search this transcript to find a word or phrase, then select the timestamp beside a matching block to open the source video.</li></ol></section>
+<section class="yt-walkthrough app-container"><h2>Which export keeps the timestamps?</h2><p>Choose SRT or VTT from the export menu, then select Export. These files contain start and end times for the caption segments.</p><p>TXT exports readable transcript text without timing cues. Choose JSON for the structured project, or Chapters for a separate text file of chapter start times and titles.</p></section>
+<section class="yt-walkthrough app-container"><h2>What to check before you reuse the transcript</h2><p>A transcript-block link opens the start of that block, rounded down to a whole second; it is not a separate timestamp for every word. Review the source video before relying on a quotation or an edit point.</p><p>Available caption tracks determine what the caption-first workflow can retrieve. Paid processing can attempt speech recognition when usable captions are unavailable, but this is not a guarantee that every video will produce a transcript.</p><p>Free accounts can create three successful transcript projects per day. Failed requests do not use that allowance. Videos with a reported duration longer than four hours are rejected.</p></section>
+
       <section class="yt-difference app-container" aria-labelledby="difference-title">
         <p class="yt-eyebrow"><span></span> The useful difference</p>
         <div class="difference-heading"><h2 id="difference-title">A transcript you can verify, navigate, and reuse</h2><p>Most transcript tools stop at a wall of text. Viddash keeps the source relationship intact and turns the transcript into a practical research and editing workspace.</p></div>
@@ -118,8 +122,9 @@
       <section class="yt-faq app-container" id="youtube-transcript-faq">
         <div><p class="yt-eyebrow"><span></span> Direct answers</p><h2>YouTube transcript questions</h2></div>
         <div class="yt-faq-list">
+<article><h3>Can I download a YouTube transcript with timestamps?</h3><p>Yes. In Viddash, choose SRT or VTT and select Export to download caption segments with start and end times. TXT exports the transcript text without those timing cues.</p></article><article><h3>Does every word have a clickable timestamp?</h3><p>No. The Transcript view links each displayed block to its start time on YouTube. The link rounds down to a whole second, so check the video when you need a precise edit point.</p></article><article><h3>Can I export YouTube chapter drafts too?</h3><p>Yes. Choose Chapters in the export menu for a separate text file containing chapter start times and titles. Review the draft against the source video before using it.</p></article>
           <article><h3>How do I get a transcript from a YouTube video?</h3><p>Paste a public YouTube video URL and choose a caption language. Viddash retrieves an available caption track, removes rolling-caption duplication, and builds a searchable transcript linked to the original timestamps.</p></article>
-          <article><h3>What makes Viddash Transcript Studio different?</h3><p>Every paragraph, chapter draft, and key moment keeps its source timestamp. You can search the transcript, jump to the exact moment on YouTube, inspect keywords and reading time, and export standard caption formats.</p></article>
+          <article><h3>What makes Viddash Transcript Studio different?</h3><p>Every paragraph, chapter draft, and key moment keeps its source timestamp. You can search the transcript, open the start of the relevant transcript block, inspect keywords and reading time, and export standard caption formats.</p></article>
           <article><h3>Can Viddash transcribe a YouTube video without captions?</h3><p>Pro accounts can fall back to speech recognition when a usable caption track is unavailable. Free processing uses available manual or automatic YouTube captions.</p></article>
           <article><h3>Are the suggested chapters and key moments AI-generated?</h3><p>They are extractive drafts calculated from transcript timing, recurring keywords, and representative source segments. They do not invent new claims, and each suggestion links back to the source moment for review.</p></article>
           <article><h3>How many YouTube transcripts can a free account generate?</h3><p>Free accounts can generate three successful YouTube transcript projects per day from videos with available captions. Failed requests do not consume the allowance.</p></article>

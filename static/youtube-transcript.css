@@ -15,6 +15,10 @@
   font-family: "DM Sans", sans-serif;
 }
 .yt-studio-page main { overflow: hidden; }
+.yt-walkthrough { padding-top: 2rem; padding-bottom: 2rem; line-height: 1.8; }
+.yt-walkthrough h2 { max-width: 44rem; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; }
+.yt-walkthrough p, .yt-walkthrough ol { max-width: 52rem; color: var(--yt-muted); }
+.yt-walkthrough li + li { margin-top: .5rem; }
 .yt-studio-page .app-container { max-width: 1180px; }
 .yt-hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; min-height: 690px; padding-top: 7rem; padding-bottom: 6rem; }
 .yt-eyebrow { display: flex; gap: .7rem; align-items: center; margin: 0 0 1.4rem; color: var(--yt-green); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
